@@ -59,7 +59,7 @@
       ]
     },
     {
-      "@id": "cas:Root",
+      "@id": "cas:PackageRoot",
       "@type": "owl:Class",
       "cas:itemType": {
         "@id": "cas:Entity"
@@ -69,7 +69,7 @@
       },
       "dcterms:title": [
         {
-          "@value": "Root"
+          "@value": "Package Root"
         }
       ],
       "skos:definition": [
