@@ -1415,7 +1415,7 @@
     },
     {
       "@id": "d:HierarchyRoot-ACP-Very-Simple-Model-FMC-with-Requirements",
-      "@type": "cas:Root",
+      "@type": "cas:PackageRoot",
       "cas:itemType": {
         "@id": "cas:anEntity"
       },
