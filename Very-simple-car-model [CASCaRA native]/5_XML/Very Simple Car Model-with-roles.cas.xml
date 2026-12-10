@@ -25,13 +25,13 @@
 	<cas:aProperty rdf:type="dcterms:contributor">
 		<value>oskar.dungern@gfse.org</value>
 	</cas:aProperty>
-	<cas:aProperty cas:hasClass="dcterms:license">
+	<cas:aProperty rdf:type="dcterms:license">
 		<value>https://creativecommons.org/licenses/by-sa/4.0/</value>
 	</cas:aProperty>
 
     <graph>
         <!-- Metamodel: Entity Classes -->
-        <cas:Entity id="cas:Package" cas:hasClass="owl:Class">
+        <cas:Entity id="cas:Package" rdf:type="owl:Class">
             <cas:specializes>cas:Entity</cas:specializes>
             <dcterms:title>Package</dcterms:title>
             <skos:definition>A CASCaRA meta-model item used for packages comprising entities, relationships and potentially nested packages, both classes and instances.</skos:definition>
@@ -39,21 +39,21 @@
             <cas:enumeratedProperty>dcterms:license</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="cas:Organizer" cas:hasClass="owl:Class">
+        <cas:Entity id="cas:Organizer" rdf:type="owl:Class">
             <cas:specializes>cas:Entity</cas:specializes>
             <dcterms:title>Organizer</dcterms:title>
             <skos:definition>An element organizing model elements. An example is a list of requirements or a diagram using a certain notation.</skos:definition>
             <cas:enumeratedProperty>cas:Category</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="cas:Root" cas:hasClass="owl:Class">
+        <cas:Entity id="cas:Root" rdf:type="owl:Class">
             <cas:specializes>cas:Organizer</cas:specializes>
             <dcterms:title>Hierarchy Root</dcterms:title>
             <skos:definition>A subclass of CASCaRA organizer serving as a root for hierarchically organized graph elements.</skos:definition>
             <cas:enumeratedTargetLink>cas:lists</cas:enumeratedTargetLink>
         </cas:Entity>
 
-        <cas:Entity id="cas:Outline" cas:hasClass="owl:Class">
+        <cas:Entity id="cas:Outline" rdf:type="owl:Class">
             <cas:specializes>cas:Organizer</cas:specializes>
             <dcterms:title>Outline</dcterms:title>
             <skos:definition>A subclass of CASCaRA organizer comprising all information items of a human-readable document. As usual, the outline is hierarchically organized.</skos:definition>
@@ -61,7 +61,7 @@
             <cas:enumeratedTargetLink>cas:lists</cas:enumeratedTargetLink>
         </cas:Entity>
 
-        <cas:Entity id="cas:View" cas:hasClass="owl:Class">
+        <cas:Entity id="cas:View" rdf:type="owl:Class">
             <cas:specializes>cas:Organizer</cas:specializes>
             <dcterms:title>View</dcterms:title>
             <skos:definition>A subclass of CASCaRA organizer representing a model view (diagram) using a certain notation showing selected model elements.</skos:definition>
@@ -74,7 +74,7 @@
         <!-- Metamodel: Relationship Class -->
 
         <!-- Metamodel: Properties -->
-        <cas:Property id="cas:Category" cas:hasClass="owl:DatatypeProperty">
+        <cas:Property id="cas:Category" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title>has category</dcterms:title>
             <skos:definition>Specifies a category for an element (entity, relationship or organizer).</skos:definition>
@@ -88,7 +88,7 @@
         </cas:Property>
 
         <!-- Metamodel: Links -->
-        <cas:Link id="cas:linksSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="cas:linksSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:Link</cas:specializes>
             <cas:enumeratedEndpoint>cas:Entity</cas:enumeratedEndpoint>
             <cas:enumeratedEndpoint>cas:Relationship</cas:enumeratedEndpoint>
@@ -96,7 +96,7 @@
             <skos:definition>Connects the source of a reified relationship.</skos:definition>
         </cas:Link>
 
-        <cas:Link id="cas:linksTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="cas:linksTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:Link</cas:specializes>
             <cas:enumeratedEndpoint>cas:Entity</cas:enumeratedEndpoint>
             <cas:enumeratedEndpoint>cas:Relationship</cas:enumeratedEndpoint>
@@ -104,7 +104,7 @@
             <skos:definition>Connects the target of a reified relationship or an organizer.</skos:definition>
         </cas:Link>
 
-        <cas:Link id="cas:lists" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="cas:lists" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <cas:enumeratedEndpoint>cas:Entity</cas:enumeratedEndpoint>
             <cas:enumeratedEndpoint>cas:Relationship</cas:enumeratedEndpoint>
@@ -113,7 +113,7 @@
             <skos:definition>Lists an entity, a relationship or a subordinated organizer.</skos:definition>
         </cas:Link>
 
-        <cas:Link id="cas:shows" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="cas:shows" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <cas:enumeratedEndpoint>cas:Entity</cas:enumeratedEndpoint>
             <cas:enumeratedEndpoint>cas:Relationship</cas:enumeratedEndpoint>
@@ -121,7 +121,7 @@
             <skos:definition>Shows an entity or a relationship.</skos:definition>
         </cas:Link>
 
-        <cas:Link id="cas:depicts" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="cas:depicts" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <cas:enumeratedEndpoint>cas:Entity</cas:enumeratedEndpoint>
             <dcterms:title>depicts</dcterms:title>
@@ -196,7 +196,7 @@
         </cas:Property>
 
         <!-- Domain-Specific Entity Classes -->
-        <cas:Entity id="Object" cas:hasClass="owl:Class">
+        <cas:Entity id="Object" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Object</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p>An 'Object' is...</p>
@@ -206,7 +206,7 @@
             <cas:enumeratedProperty>cas:Category</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="Role" cas:hasClass="owl:Class">
+        <cas:Entity id="Role" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Role</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p>A 'Role' is..</p>
@@ -215,7 +215,7 @@
             <cas:enumeratedProperty>cas:Category</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="Vehicle" cas:hasClass="owl:Class">
+        <cas:Entity id="Vehicle" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Vehicle</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p>A 'Vehicle' is a ...</p>
@@ -225,7 +225,7 @@
             <cas:enumeratedProperty>cas:Category</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="Car" cas:hasClass="owl:Class">
+        <cas:Entity id="Car" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Car</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p>A 'Car' is...</p>
@@ -234,7 +234,7 @@
             <cas:enumeratedProperty>cas:Category</cas:enumeratedProperty>
         </cas:Entity>
 
-        <cas:Entity id="Tyre" cas:hasClass="owl:Class">
+        <cas:Entity id="Tyre" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> A 'Tyre' is... </p>
@@ -244,7 +244,7 @@
             <cas:enumeratedProperty>SpecIF:Priority</cas:enumeratedProperty>
         </cas:Entity>
 		
-		<cas:Entity id="Tyre_Position" cas:hasClass="owl:Class">
+		<cas:Entity id="Tyre_Position" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre on car</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> ... </p>
@@ -254,7 +254,7 @@
             <cas:enumeratedProperty>SpecIF:Priority</cas:enumeratedProperty>
         </cas:Entity>
 		
-		<cas:Entity id="Tyre_Medium_Wear" cas:hasClass="owl:Class">
+		<cas:Entity id="Tyre_Medium_Wear" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Medium Wear</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> ... </p>
@@ -265,7 +265,7 @@
 			<cas:enumeratedProperty>hasUnit</cas:enumeratedProperty>
         </cas:Entity>
 		
-		<cas:Entity id="Tyre_Recommended_Pressure" cas:hasClass="owl:Class">
+		<cas:Entity id="Tyre_Recommended_Pressure" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Recommended Pressure</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> ... </p>
@@ -276,7 +276,7 @@
             <cas:enumeratedProperty>SpecIF:Priority</cas:enumeratedProperty>
         </cas:Entity>
 		
-		<cas:Entity id="Weather_Condition" cas:hasClass="owl:Class">
+		<cas:Entity id="Weather_Condition" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Weather Condition</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> ... </p>
@@ -288,7 +288,7 @@
             <cas:enumeratedProperty>SpecIF:Priority</cas:enumeratedProperty>
         </cas:Entity>
 		
-		<cas:Entity id="Loaded_Weight" cas:hasClass="owl:Class">
+		<cas:Entity id="Loaded_Weight" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Loaded Weight</dcterms:title>
             <dcterms:description xml:lang="en">
                 <p> ... </p>
@@ -400,7 +400,7 @@
         </cas:Enumeration>
 		
 		<!-- Domain-Specific Property Classes -->
-        <cas:Property id="Tyre_Dimension" cas:hasClass="owl:DatatypeProperty">
+        <cas:Property id="Tyre_Dimension" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">Tyre Dimension</dcterms:title>
             <skos:definition xml:lang="en">The dimension (size) of a tyre.</skos:definition>
@@ -412,7 +412,7 @@
             </xs:simpleType>
         </cas:Property>
 		
-		<cas:Property id="Tyre_Pressure_Value" cas:hasClass="owl:DatatypeProperty">
+		<cas:Property id="Tyre_Pressure_Value" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">Tyre Pressure Value</dcterms:title>
             <skos:definition xml:lang="en">Pressure Value of a tyre.</skos:definition>
@@ -424,7 +424,7 @@
             </xs:simpleType>
         </cas:Property>
 		
-		<cas:Property id="Tyre_Medium_Wear_Value" cas:hasClass="owl:DatatypeProperty">
+		<cas:Property id="Tyre_Medium_Wear_Value" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">Tyre Medium Wear Value</dcterms:title>
             <skos:definition xml:lang="en">Medium Wear Value of a tyre.</skos:definition>
@@ -436,7 +436,7 @@
             </xs:simpleType>
         </cas:Property>
 		
-		<cas:Property id="Loaded_Weight_Value" cas:hasClass="owl:DatatypeProperty">
+		<cas:Property id="Loaded_Weight_Value" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">Loaded Weight Value</dcterms:title>
             <skos:definition xml:lang="en">Loaded Weight.</skos:definition>
@@ -448,7 +448,7 @@
             </xs:simpleType>
         </cas:Property>
 		
-		<cas:Property id="hasUnit" cas:hasClass="owl:DatatypeProperty">
+		<cas:Property id="hasUnit" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">Unit of Measure</dcterms:title>
             <skos:definition xml:lang="en">Unit of Measure.</skos:definition>
@@ -460,7 +460,7 @@
             </xs:simpleType>
         </cas:Property>
 		
-		<cas:Property id="model" cas:hasClass="owl:DatatypeProperty">
+		<cas:Property id="model" rdf:type="owl:DatatypeProperty">
             <cas:specializes>cas:Property</cas:specializes>
             <dcterms:title xml:lang="en">model of a Vehicle</dcterms:title>
             <skos:definition xml:lang="en">model of a Vehicle.</skos:definition>
@@ -473,7 +473,7 @@
         </cas:Property>
 
         <!-- Domain-Specific Relationship Classes -->
-        <cas:Relationship id="bearer_of" cas:hasClass="owl:Class">
+        <cas:Relationship id="bearer_of" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">bearer of</dcterms:title>
             <dcterms:description xml:lang="en">An [[Object]] is a 'bearer of' [[Role]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -481,21 +481,21 @@
             <cas:enumeratedTargetLink>bearer_of-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="bearer_of-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="bearer_of-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>bearer of to source</dcterms:title>
             <skos:definition>Connects the source of bearer of</skos:definition>
             <cas:enumeratedEndpoint>Object</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="bearer_of-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="bearer_of-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>bearer of to target</dcterms:title>
             <skos:definition>Connects the target of bearer of</skos:definition>
             <cas:enumeratedEndpoint>Role</cas:enumeratedEndpoint>
         </cas:Link>
 		
-		<cas:Relationship id="mounted_on" cas:hasClass="owl:Class">
+		<cas:Relationship id="mounted_on" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Mounted on</dcterms:title>
             <dcterms:description xml:lang="en">A [[Tyre_Position]] is mounted on a [[Vehicle]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -503,14 +503,14 @@
             <cas:enumeratedTargetLink>mounted_on-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="mounted_on-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="mounted_on-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>mounted on to source</dcterms:title>
             <skos:definition>Connects the source of mounted on</skos:definition>
             <cas:enumeratedEndpoint>Tyre_Position</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="mounted_on-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="mounted_on-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>mounted on to target</dcterms:title>
             <skos:definition>Connects the target of mounted on</skos:definition>
@@ -518,7 +518,7 @@
         </cas:Link>
 		
 		
-		<cas:Relationship id="TRP_depends_on_LW" cas:hasClass="owl:Class">
+		<cas:Relationship id="TRP_depends_on_LW" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Recommended Pressure Depends on Loaded Weight</dcterms:title>
             <dcterms:description xml:lang="en">[[Tyre Recommended Pressure]] depends on a [[Loaded Weight]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -526,14 +526,14 @@
             <cas:enumeratedTargetLink>TRP_depends_on_LW-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="TRP_depends_on_LW-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TRP_depends_on_LW-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>TRP depends on LW to source</dcterms:title>
             <skos:definition>Connects the source of depends on</skos:definition>
             <cas:enumeratedEndpoint>Tyre_Recommended_Pressure</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="TRP_depends_on_LW-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TRP_depends_on_LW-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>TRP depends on LW to target</dcterms:title>
             <skos:definition>Connects the target of depends on</skos:definition>
@@ -541,7 +541,7 @@
         </cas:Link>
 		
 		
-		<cas:Relationship id="TMW_depends_on_WC" cas:hasClass="owl:Class">
+		<cas:Relationship id="TMW_depends_on_WC" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Medium Wear Depends on Weather Condition</dcterms:title>
             <dcterms:description xml:lang="en">[[Tyre Medium Wear]] depends on a [[Weather Condition]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -549,14 +549,14 @@
             <cas:enumeratedTargetLink>TMW_depends_on_WC-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="TMW_depends_on_WC-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TMW_depends_on_WC-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>TMW depends on WC to source</dcterms:title>
             <skos:definition>Connects the source of depends on</skos:definition>
             <cas:enumeratedEndpoint>Tyre_Medium_Wear</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="TMW_depends_on_WC-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TMW_depends_on_WC-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>TMW depends on WC on to target</dcterms:title>
             <skos:definition>Connects the target of depends on</skos:definition>
@@ -564,7 +564,7 @@
         </cas:Link>
 		
 		
-		<cas:Relationship id="TMW_depends_on_TP" cas:hasClass="owl:Class">
+		<cas:Relationship id="TMW_depends_on_TP" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Medium Wear Depends on Tyre Position</dcterms:title>
             <dcterms:description xml:lang="en">[[Tyre Medium Wear]] depends on a [[Tyre Position]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -572,14 +572,14 @@
             <cas:enumeratedTargetLink>TMW_depends_on_TP-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="TMW_depends_on_TP-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TMW_depends_on_TP-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>TMW depends on TP to source</dcterms:title>
             <skos:definition>Connects the source of depends on</skos:definition>
             <cas:enumeratedEndpoint>Tyre_Medium_Wear</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="TMW_depends_on_TP-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TMW_depends_on_TP-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>TMW depends on TP to target</dcterms:title>
             <skos:definition>Connects the target of depends on</skos:definition>
@@ -587,7 +587,7 @@
         </cas:Link>
 		
 		
-		<cas:Relationship id="TRP_depends_on_TP" cas:hasClass="owl:Class">
+		<cas:Relationship id="TRP_depends_on_TP" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Tyre Recommended Pressure Depends on Tyre Position</dcterms:title>
             <dcterms:description xml:lang="en">[[Tyre Recommended Pressure]] depends on a [[Tyre_Position]].</dcterms:description>
             <cas:specializes>cas:Relationship</cas:specializes>
@@ -595,14 +595,14 @@
             <cas:enumeratedTargetLink>TRP_depends_on_TP-toTarget</cas:enumeratedTargetLink>
         </cas:Relationship>
 
-        <cas:Link id="TRP_depends_on_TP-toSource" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TRP_depends_on_TP-toSource" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksSource</cas:specializes>
             <dcterms:title>TRP depends on TP to source</dcterms:title>
             <skos:definition>Connects the source of depends on</skos:definition>
             <cas:enumeratedEndpoint>Tyre_Recommended_Pressure</cas:enumeratedEndpoint>
         </cas:Link>
 
-        <cas:Link id="TRP_depends_on_TP-toTarget" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="TRP_depends_on_TP-toTarget" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title>TRP depends on TP to target</dcterms:title>
             <skos:definition>Connects the target of depends on</skos:definition>
@@ -611,7 +611,7 @@
 
 
         <!-- Enumerations -->
-        <cas:Enumeration id="SpecIF:Priority-Value" cas:hasClass="owl:Class">
+        <cas:Enumeration id="SpecIF:Priority-Value" rdf:type="owl:Class">
             <dcterms:title xml:lang="en">Priority</dcterms:title>
             <dcterms:title xml:lang="de">Priorität</dcterms:title>
             <dcterms:title xml:lang="fr">Priorité</dcterms:title>
@@ -649,7 +649,7 @@
         </cas:Enumeration>
 
         <!-- Links -->
-        <cas:Link id="SpecIF:Priority" cas:hasClass="owl:ObjectProperty">
+        <cas:Link id="SpecIF:Priority" rdf:type="owl:ObjectProperty">
             <cas:specializes>cas:linksTarget</cas:specializes>
             <dcterms:title xml:lang="en">Priority</dcterms:title>
             <dcterms:title xml:lang="de">Priorität</dcterms:title>

@@ -99,7 +99,7 @@
 	</cas:Property>
 	<cas:Property id="cas:Category" rdf:type="owl:DatatypeProperty">
 		<cas:specializes>cas:Property</cas:specializes>
-		<dcterms:title>has category</dcterms:title>
+		<dcterms:title>Category</dcterms:title>
 		<skos:definition>Specifies a category for an element (entity, relationship or organizer).</skos:definition>
 		<xs:simpleType>
 			<xs:restriction base="xs:string">
@@ -453,22 +453,12 @@
 		</cas:aTargetLink>
 	</cas:aRelationship>
 	<cas:aRelationship id="d:Ssat-50feddc00029b1a8016e2872e78ecadc-1a8016e2872e78ecadc50feddc00029b" rdf:type="oslc_rm:satisfies">
-		<dcterms:description>'FiCo-Data' satisfies 'Data Volume'</dcterms:description>
 		<dcterms:modified>2020-10-17T10:00:00+01:00</dcterms:modified>
 		<cas:aSourceLink rdf:type="oslc_rm:satisfies-toSource">
 			<idRef>d:MEl-50feddc00029b1a8016e2872e78ecadc</idRef>
 		</cas:aSourceLink>
 		<cas:aTargetLink rdf:type="oslc_rm:satisfies-toTarget">
 			<idRef>d:Req-1a8016e2872e78ecadc50feddc00029b</idRef>
-		</cas:aTargetLink>
-	</cas:aRelationship>
-	<cas:aRelationship id="d:Ssat-50feddc00029b1a8016e2872e78ecadc-0Z7916e2872e78ecadc50feddc00918a" rdf:type="oslc_rm:satisfies">
-		<dcterms:description>'FiCo-Data' satisfies 'Consistency'</dcterms:description>
-		<dcterms:modified>2020-10-17T10:00:00+01:00</dcterms:modified>
-		<cas:aSourceLink rdf:type="oslc_rm:satisfies-toSource">
-			<idRef>d:MEl-50feddc00029b1a8016e2872e78ecadc</idRef>
-		</cas:aSourceLink>
-		<cas:aTargetLink rdf:type="oslc_rm:satisfies-toTarget">
 			<idRef>d:Req-0Z7916e2872e78ecadc50feddc00918a</idRef>
 		</cas:aTargetLink>
 	</cas:aRelationship>

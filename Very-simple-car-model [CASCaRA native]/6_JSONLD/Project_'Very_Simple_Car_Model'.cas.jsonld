@@ -1861,10 +1861,7 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Tyre_Dimension": [
         {
-          "@value": "215/65R18",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "215/65R18"
         }
       ]
     },
@@ -1981,18 +1978,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Tyre_Medium_Wear_Value": [
         {
-          "@value": "0.01",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "0.01"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "gr/month",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "gr/month"
         }
       ]
     },
@@ -2015,18 +2006,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Tyre_Medium_Wear_Value": [
         {
-          "@value": "0.02",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "0.02"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "gr/month",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "gr/month"
         }
       ]
     },
@@ -2049,18 +2034,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Tyre_Pressure_Value": [
         {
-          "@value": "2.5",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "2.5"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "atm",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "atm"
         }
       ]
     },
@@ -2083,18 +2062,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Tyre_Pressure_Value": [
         {
-          "@value": "2.2",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "2.2"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "atm",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "atm"
         }
       ]
     },
@@ -2117,18 +2090,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Loaded_Weight_Value": [
         {
-          "@value": "145",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "145"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "kg",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "kg"
         }
       ]
     },
@@ -2151,18 +2118,12 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:Loaded_Weight_Value": [
         {
-          "@value": "400",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "400"
         }
       ],
       "o:hasUnit": [
         {
-          "@value": "kg",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "kg"
         }
       ]
     },
@@ -2418,24 +2379,15 @@
   "dcterms:modified": "2026-01-17T22:38:19.595Z",
   "dcterms:contributor": [
     {
-      "@value": "cecilia.tonelli@collins.com",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "cecilia.tonelli@collins.com"
     },
     {
-      "@value": "oskar.dungern@gfse.org",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "oskar.dungern@gfse.org"
     }
   ],
   "dcterms:license": [
     {
-      "@value": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ]
 }

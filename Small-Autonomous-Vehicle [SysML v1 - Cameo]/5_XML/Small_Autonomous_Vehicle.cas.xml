@@ -1,0 +1,2096 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cas:aPackage
+	xmlns:o="https://product-information-graph.org/v0.2/ontology#"
+	xmlns:d="https://product-information-graph.org/examples/Small%20Autonomous%20Vehicle.specif.zip#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:skos="https://www.w3.org/TR/skos-reference/"
+	xmlns:sh="http://www.w3.org/ns/shacl#"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema#"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:FMC="http://fmc-modeling.org#"
+	xmlns:RFLP="https://product-information-graph.org/v0.2/ontology/RFLP#"
+	xmlns:IREB="https://cpre.ireb.org/en/downloads-and-resources/glossary#"
+	xmlns:oslc_rm="http://open-services.net/ns/rm#"
+	xmlns:uml="https://www.omg.org/spec/UML#"
+	xmlns:sysml="https://www.omg.org/spec/SysML#"
+	xmlns:cas="https://product-information-graph.org/v0.2/metamodel#"
+	xmlns:SpecIF="https://specif.de/v1.2/schema#"
+	id="d:P-eee_1045467100313_135436_1"
+	rdf:type="cas:Package">
+
+	<dcterms:title>Small Autonomous Vehicle</dcterms:title>
+	<dcterms:description xml:lang="en">A set of SpecIF Classes derived from a SpecIF Ontology for the domains SpecIF:DomainBase, SpecIF:DomainSystemsEngineering, SpecIF:DomainSystemModelIntegration.</dcterms:description>
+	<dcterms:modified>2026-05-14T08:04:07.985Z</dcterms:modified>
+
+	<graph>
+	<cas:Entity id="cas:Organizer" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title>Organizer</dcterms:title>
+		<skos:definition>A CASCaRA meta-model item for organizing model-elements. An example is a list of requirements or a diagram using a certain notation.</skos:definition>
+	</cas:Entity>
+	<cas:Entity id="cas:Package" rdf:type="owl:Class">
+		<cas:specializes>cas:Organizer</cas:specializes>
+		<dcterms:title>Package</dcterms:title>
+		<skos:definition>A subclass of cas:Organizer used for a partial graph selected for exchange or access permissions.</skos:definition>
+	</cas:Entity>
+	<cas:Entity id="cas:Root" rdf:type="owl:Class">
+		<cas:specializes>cas:Organizer</cas:specializes>
+		<dcterms:title>Root</dcterms:title>
+		<skos:definition>A subclass of cas:Organizer serving as a root for trees and tables.</skos:definition>
+		<cas:enumeratedTargetLink>
+			<idRef>cas:lists</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="cas:Tree" rdf:type="owl:Class">
+		<cas:specializes>cas:Organizer</cas:specializes>
+		<dcterms:title>Tree</dcterms:title>
+		<skos:definition>A subclass of cas:Organizer for strictly hierarchical data structures referencing entities and relationships.</skos:definition>
+		<cas:enumeratedTargetLink>
+			<idRef>cas:lists</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="cas:Outline" rdf:type="owl:Class">
+		<cas:specializes>cas:Tree</cas:specializes>
+		<dcterms:title>Outline</dcterms:title>
+		<skos:definition>A subclass of cas:Tree comprising all information items of a human-readable document. As usual, the outline is hierarchically organized.</skos:definition>
+	</cas:Entity>
+	<cas:Entity id="cas:Table" rdf:type="owl:Class">
+		<cas:specializes>cas:Organizer</cas:specializes>
+		<dcterms:title>Table</dcterms:title>
+		<skos:definition>A subclass of cas:Organizer representing a table showing selected model elements.</skos:definition>
+		<cas:enumeratedTargetLink>
+			<idRef>cas:shows</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Property id="cas:Diagram" rdf:type="owl:DatatypeProperty">
+		<cas:specializes>cas:Property</cas:specializes>
+		<dcterms:title>Diagram</dcterms:title>
+		<skos:definition>A diagram illustrating the resource or a link to a diagram.</skos:definition>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:minOccurs>0</xs:minOccurs>
+			</xs:restriction>
+		</xs:simpleType>
+	</cas:Property>
+	<cas:Property id="cas:Category" rdf:type="owl:DatatypeProperty">
+		<cas:specializes>cas:Property</cas:specializes>
+		<dcterms:title>has category</dcterms:title>
+		<skos:definition>Specifies a category for an element (entity, relationship or organizer).</skos:definition>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="32"/>
+				<xs:minOccurs>0</xs:minOccurs>
+				<xs:maxOccurs>1</xs:maxOccurs>
+			</xs:restriction>
+		</xs:simpleType>
+	</cas:Property>
+	<cas:Property id="cas:Notation" rdf:type="owl:DatatypeProperty">
+		<cas:specializes>cas:Category</cas:specializes>
+		<dcterms:title>Notation</dcterms:title>
+		<skos:definition>A reference to a notation defining the syntax and semantics of a diagram.</skos:definition>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:minOccurs>0</xs:minOccurs>
+				<xs:maxOccurs>1</xs:maxOccurs>
+			</xs:restriction>
+		</xs:simpleType>
+	</cas:Property>
+	<cas:Link id="cas:linksSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:Link</cas:specializes>
+		<dcterms:title>to source</dcterms:title>
+		<skos:definition>Connects the source of a reified relationship.</skos:definition>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="cas:linksTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:Link</cas:specializes>
+		<dcterms:title>to target</dcterms:title>
+		<skos:definition>Connects the target of a reified relationship or an organizer.</skos:definition>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="cas:lists" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>lists</dcterms:title>
+		<skos:definition>Lists an entity, a relationship or a subordinated organizer.</skos:definition>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+			<idRef>cas:Organizer</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="cas:shows" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>shows</dcterms:title>
+		<skos:definition>Shows an entity or a relationship.</skos:definition>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="cas:depicts" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>depicts</dcterms:title>
+		<skos:definition>Depicts an entity; inverse of uml:ownedDiagram.</skos:definition>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Property id="o:PC-Diagram-8335030133" rdf:type="owl:DatatypeProperty">
+		<cas:specializes>cas:Property</cas:specializes>
+		<dcterms:title>cas:Diagram</dcterms:title>
+		<skos:definition>A diagram illustrating the resource or a link to a diagram.</skos:definition>
+		<dcterms:modified>2026-02-12T22:05:14.551Z</dcterms:modified>
+		<xs:simpleType>
+			<xs:restriction base="xs:string"/>
+		</xs:simpleType>
+	</cas:Property>
+	<cas:Entity id="SpecIF:Paragraph" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title xml:lang="en">Paragraph</dcterms:title>
+		<dcterms:title xml:lang="de">Textabsatz</dcterms:title>
+		<dcterms:title xml:lang="fr">Paragraphe</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A 'Paragraph' is an unspecified information in a document at any level.&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Ein 'Textabschnitt' in einem Dokument auf beliebiger Ebene.&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2024-03-02T20:55:23.295Z</dcterms:modified>
+		<cas:enumeratedProperty>
+			<idRef>cas:Diagram</idRef>
+			<idRef>cas:Category</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="SpecIF:ModelElement" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title xml:lang="en">Model Element</dcterms:title>
+		<dcterms:title xml:lang="de">Modellelement</dcterms:title>
+		<skos:definition xml:lang="en">Is a generalized type for model elements.</skos:definition>
+		<skos:definition xml:lang="de">Ist ein generalisierter Typ für Modellelemente.</skos:definition>
+		<dcterms:modified>2025-03-08T20:23:37.245Z</dcterms:modified>
+		<cas:icon>&amp;#x2606;</cas:icon>
+		<cas:enumeratedProperty>
+			<idRef>cas:Category</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="FMC:Actor" rdf:type="owl:Class">
+		<cas:specializes>SpecIF:ModelElement</cas:specializes>
+		<dcterms:title xml:lang="en">Actor</dcterms:title>
+		<dcterms:title xml:lang="de">Akteur</dcterms:title>
+		<dcterms:title xml:lang="fr">Acteur</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;An 'Actor' is a fundamental model element type representing an active entity, be it an activity, a process step, a function, a system component or a role.&lt;/p&gt;&lt;p&gt;The particular use or original type is specified with a [[dcterms:type]] property of the 'FMC:Actor'. A value of that property should be an ontology-term, such as [[bpmn:processStep]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Ein 'Akteur' ist ein fundamentaler Modellelementtyp, der eine aktive Entität darstellt, sei es eine Aktivität, ein Prozessschritt, eine Funktion, eine Systemkomponente oder eine Rolle.&lt;/p&gt;&lt;p&gt;Die spezielle Verwendung oder der ursprüngliche Typ wird mit einer [[dcterms:type]] Eigenschaft von 'FMC:Actor' spezifiziert. Die Werte dieser Eigenschaft können Ontologiebegriffe sein, wie z.B. [[bpmn:timer]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="fr">&lt;p&gt;Un 'Acteur' est un type d'élément de modèle fondamental représentant une entité active, qu'il s'agisse d'une activité, d'une étape de processus, d'une fonction, d'un composant de système ou d'un rôle.&lt;/p&gt;&lt;p&gt;L'utilisation particulière ou le type original est spécifié avec une propriété [[dcterms:type]] de 'FMC:Actor'. Les valeurs de cette propriété peuvent être des termes d'ontologie, tels que [[bpmn:timer]].&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2025-03-08T20:21:05.195Z</dcterms:modified>
+		<cas:icon>&amp;#x25A1;</cas:icon>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="SpecIF:Collection" rdf:type="owl:Class">
+		<cas:specializes>SpecIF:ModelElement</cas:specializes>
+		<dcterms:title xml:lang="en">Collection or Group</dcterms:title>
+		<dcterms:title xml:lang="de">Kollektion oder Gruppe</dcterms:title>
+		<dcterms:title xml:lang="fr">Collection ou Groupe</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A 'Collection' is a logical (often conceptual) group of resources linked with a [[SpecIF:contains]] statement. It corresponds to a &lt;a href="https://camunda.com/bpmn/reference/"&gt;'Group'&lt;/a&gt; in BPMN Diagrams.&lt;/p&gt;&lt;p&gt;BPMN: An arbitrary set of objects can be defined as a Group to show that they logically belong together. &lt;small&gt;(&lt;i&gt;source: &lt;a href="http://www.bpmn-tool.com/en/tutorial/"&gt;BPMN Tutorial&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Eine 'Kollektion' ist eine logische Gruppierung bestimmter Modellelemente, die per [[SpecIF:contains]] Relation zusammen gefasst sind. Sie entspricht einer &lt;a href="https://camunda.com/bpmn/reference/"&gt;'Gruppe'&lt;/a&gt; in BPMN Diagrammen. &lt;small&gt;(&lt;i&gt;source: &lt;a href="http://www.bpmn-tool.com/en/tutorial/"&gt;BPMN Tutorial&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="fr">&lt;p&gt;Une 'collection' est un groupe logique (souvent conceptuel) de ressources liées par une déclaration [[SpecIF:contains]]. Elle correspond à un &lt;a href="https://camunda.com/bpmn/reference/"&gt;'groupe'&lt;/a&gt; dans les diagrammes BPMN. &lt;small&gt;(&lt;i&gt;source: &lt;a href="http://www.bpmn-tool.com/en/tutorial/"&gt;BPMN Tutoriel&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2024-06-09T18:27:41.176Z</dcterms:modified>
+		<cas:icon>⬚</cas:icon>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="FMC:State" rdf:type="owl:Class">
+		<cas:specializes>SpecIF:ModelElement</cas:specializes>
+		<dcterms:title xml:lang="en">State</dcterms:title>
+		<dcterms:title xml:lang="de">Zustand</dcterms:title>
+		<dcterms:title xml:lang="fr">État</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A 'State' is a fundamental model element type representing a passive entity, be it a value, a condition, an information storage or even a physical shape.&lt;/p&gt;&lt;p&gt;The particular use or the original type is specified with a [[dcterms:type]] property of the 'FMC:State'. A value of that property should bean ontology-term, such as [[bpmn:dataObject]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Ein 'Zustand' ist ein fundamentaler Modellelementtyp, der eine passive Entität darstellt, sei es ein Wert, ein Dokument, ein Informationsspeicher, eine Bedingung oder eine physische Beschaffenheit.&lt;/p&gt;&lt;p&gt;Die spezielle Verwendung oder der ursprüngliche Typ wird mit einer [[dcterms:type]] Eigenschaft von 'FMC:State' spezifiziert. Die Werte dieser Eigenschaft können Ontologiebegriffe sein, wie z.B. [[ArchiMate:DataObject]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="fr">&lt;p&gt;Un 'État' est un type d'élément de modèle fondamental représentant une entité passive, qu'il s'agisse d'une valeur, d'une condition, d'un stockage d'informations ou même d'une forme physique.&lt;/p&gt;&lt;p&gt;L'utilisation particulière ou le type original est spécifié avec une propriété [[dcterms:type]] de 'FMC:State'. Les valeurs de cette propriété peuvent être des termes d'ontologie, tels que [[ArchiMate:DataObject]].&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2025-03-08T20:04:01.555Z</dcterms:modified>
+		<cas:icon>&amp;#x25CB;</cas:icon>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="FMC:Event" rdf:type="owl:Class">
+		<cas:specializes>SpecIF:ModelElement</cas:specializes>
+		<dcterms:title xml:lang="en">Event</dcterms:title>
+		<dcterms:title xml:lang="de">Ereignis</dcterms:title>
+		<dcterms:title xml:lang="fr">Évenement</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;An 'Event' is a fundamental model element type representing a time reference, a change in condition/value or more generally a synchronization primitive.&lt;/p&gt;&lt;p&gt;The particular use or the original type is specified with a [[dcterms:type]] property of the 'FMC:Event'. A value of that property should be an ontology-term, such as [[bpmn:startEvent]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Ein 'Ereignis' ist ein fundamentaler Modellelementtyp, der eine Zeitreferenz, eine Änderung einer Bedingung/eines Wertes oder allgemeiner ein Synchronisationsmittel darstellt.&lt;/p&gt;&lt;p&gt;Die spezielle Verwendung oder der ursprüngliche Typ wird mit einer [[dcterms:type]] Eigenschaft von 'FMC:Event' spezifiziert. Die Werte dieser Eigenschaft sollen Ontologiebegriffe sein, wie z.B. [[bpmn:startEvent]].&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="fr">&lt;p&gt;Un 'Événement' est un type d'élément de modèle fondamental représentant une référence temporelle, un changement de condition/valeur ou plus généralement une primitive de synchronisation.&lt;/p&gt;&lt;p&gt;L'utilisation particulière ou le type original est spécifié avec une propriété [[dcterms:type]] de 'FMC:Event'. Les valeurs de cette propriété peuvent être des termes d'ontologie, tels que [[bpmn:startEvent]].&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2025-03-08T19:57:15.384Z</dcterms:modified>
+		<cas:icon>&amp;#x2662;</cas:icon>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="o:RC-UmlDiagram" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title>pig:View</dcterms:title>
+		<skos:definition>&lt;p&gt;A 'Diagram' is a graphical model view with a specific communication purpose, e.g. a business process or system composition.&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2025-11-09T11:47:24.726Z</dcterms:modified>
+		<cas:icon>▣</cas:icon>
+		<cas:enumeratedProperty>
+			<idRef>cas:Diagram</idRef>
+			<idRef>cas:Category</idRef>
+			<idRef>cas:Notation</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="uml:Package" rdf:type="owl:Class">
+		<cas:specializes>SpecIF:Collection</cas:specializes>
+		<dcterms:title xml:lang="en">Package</dcterms:title>
+		<dcterms:modified>2024-06-13T07:55:07.739Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="IREB:Requirement" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title xml:lang="en">Requirement</dcterms:title>
+		<dcterms:title xml:lang="de">Anforderung</dcterms:title>
+		<dcterms:title xml:lang="fr">Exigence</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A 'Requirement' is a singular documented physical and functional need that a particular design, product or process must be able to perform. &lt;small&gt;(&lt;i&gt;source: &lt;a href="https://en.wikipedia.org/wiki/Requirement"&gt;Wikipedia&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Definition:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;A condition or capability needed by a user to solve a problem or achieve an objective.&lt;/li&gt;&lt;li&gt;A condition or capability that must be met or possessed by a system or system component to satisfy a contract, standard, specification, or other formally imposed documents.&lt;/li&gt;&lt;li&gt;A documented representation of a condition or capability as in (1) or (2).&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Note: The definition above is the classic one from IEEE Std 610.12 of 1990. Alternatively, we also give a more modern definition:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;A need perceived by a stakeholder.&lt;/li&gt;&lt;li&gt;A capability or property that a system shall have.&lt;/li&gt;&lt;li&gt;A documented representation of a need, capability or property.&lt;/li&gt;&lt;/ol&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Eine 'Anforderung' ist ein einzelnes dokumentiertes physisches und funktionales Bedürfnis, das ein bestimmter Entwurf, ein Produkt oder ein Prozess erfüllen muss. &lt;small&gt;(&lt;i&gt;source: &lt;a href="https://en.wikipedia.org/wiki/Requirement"&gt;Wikipedia&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Definition:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Eine Bedingung oder Fähigkeit, die ein Benutzer benötigt, um ein Problem zu lösen oder ein Ziel zu erreichen.&lt;/li&gt;&lt;li&gt;Eine Bedingung oder Fähigkeit, die ein System oder eine Systemkomponente erfüllen oder besitzen muss, um einen Vertrag, eine Norm, eine Spezifikation oder ein anderes formal vorgeschriebenes Dokument zu erfüllen.&lt;/li&gt;&lt;li&gt;Eine dokumentierte Darstellung einer Bedingung oder Fähigkeit wie in (1) oder (2).&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Anmerkung: Die obige Definition ist die klassische Definition aus IEEE Std 610.12 von 1990. Alternativ geben wir auch eine modernere Definition an:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Ein von einem Stakeholder wahrgenommener Bedarf.&lt;/li&gt;&lt;li&gt;Eine Fähigkeit oder Eigenschaft, die ein System haben soll.&lt;/li&gt;&lt;li&gt;Eine dokumentierte Darstellung eines Bedarfs, einer Fähigkeit oder Eigenschaft.&lt;/li&gt;&lt;/ol&gt;</skos:definition>
+		<skos:definition xml:lang="fr">&lt;p&gt;Une 'Exigence' est un besoin physique et fonctionnel unique et documenté qu'une conception, un produit ou un processus particulier doit pouvoir satisfaire. &lt;small&gt;(&lt;i&gt;source: &lt;a href="https://en.wikipedia.org/wiki/Requirement"&gt;Wikipedia&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;&lt;p&gt;Définition:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Condition ou capacité dont un utilisateur a besoin pour résoudre un problème ou atteindre un objectif.&lt;/li&gt;&lt;li&gt;Condition ou capacité qui doit être remplie ou possédée par un système ou un composant de système pour satisfaire à un contrat, à une norme, à une spécification ou à d'autres documents imposés officiellement.&lt;/li&gt;&lt;li&gt;Une représentation documentée d'une condition ou d'une capacité comme dans (1) ou (2).&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Remarque: La définition ci-dessus est la définition classique de la norme IEEE 610.12 de 1990. Nous donnons également une définition plus moderne:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Un besoin perçu par une partie prenante;&lt;/li&gt;&lt;li&gt;Une capacité ou une propriété qu'un système doit avoir.&lt;/li&gt;&lt;li&gt;Une représentation documentée d'un besoin, d'une capacité ou d'une propriété.&lt;/li&gt;&lt;/ol&gt;</skos:definition>
+		<dcterms:modified>2025-11-08T14:09:30.981Z</dcterms:modified>
+		<cas:icon>&amp;#8623;</cas:icon>
+		<cas:enumeratedProperty>
+			<idRef>cas:Category</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Entity id="o:RC-Paragraph-8335030133" rdf:type="owl:Class">
+		<cas:specializes>cas:Entity</cas:specializes>
+		<dcterms:title>SpecIF:Paragraph</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A 'Paragraph' is an unspecified information in a document at any level.&lt;/p&gt;</skos:definition>
+		<skos:definition xml:lang="de">&lt;p&gt;Ein 'Textabschnitt' in einem Dokument auf beliebiger Ebene.&lt;/p&gt;</skos:definition>
+		<dcterms:modified>2024-03-02T20:55:23.295Z</dcterms:modified>
+		<cas:enumeratedProperty>
+			<idRef>o:PC-Diagram-8335030133</idRef>
+			<idRef>cas:Category</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedTargetLink>
+		</cas:enumeratedTargetLink>
+	</cas:Entity>
+	<cas:Relationship id="SpecIF:relates" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">relates</dcterms:title>
+		<dcterms:title xml:lang="de">verbindet</dcterms:title>
+		<dcterms:title xml:lang="fr">relie</dcterms:title>
+		<skos:definition xml:lang="en">Is a generalized type for model relations.</skos:definition>
+		<skos:definition xml:lang="de">Ist ein generalisierter Typ für Modellrelationen.</skos:definition>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2024-06-09T12:35:33.150Z</dcterms:modified>
+		<cas:enumeratedProperty>
+			<idRef>cas:Category</idRef>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>SpecIF:relates-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>SpecIF:relates-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="SpecIF:relates-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>SpecIF:relates to source</dcterms:title>
+		<dcterms:description>Connects the source of SpecIF:relates</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="SpecIF:relates-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>SpecIF:relates to target</dcterms:title>
+		<dcterms:description>Connects the target of SpecIF:relates</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="dcterms:hasPart" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">has part</dcterms:title>
+		<dcterms:title xml:lang="de">enthält</dcterms:title>
+		<dcterms:title xml:lang="fr">contient</dcterms:title>
+		<skos:definition xml:lang="en">A related resource that is included either physically or logically in the described resource.
+
+*Comment: This property is intended to be used with non-literal values. This property is an inverse property of [[dcterms:isPartOf]].*</skos:definition>
+		<cas:specializes>SpecIF:relates</cas:specializes>
+		<dcterms:modified>2024-06-18T12:23:12.163Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>dcterms:hasPart-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>dcterms:hasPart-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="dcterms:hasPart-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>dcterms:hasPart to source</dcterms:title>
+		<dcterms:description>Connects the source of dcterms:hasPart</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>FMC:Actor</idRef>
+			<idRef>FMC:State</idRef>
+			<idRef>SpecIF:Collection</idRef>
+			<idRef>SpecIF:ModelElement</idRef>
+			<idRef>o:RC-UmlClass</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="dcterms:hasPart-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>dcterms:hasPart to target</dcterms:title>
+		<dcterms:description>Connects the target of dcterms:hasPart</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>FMC:Actor</idRef>
+			<idRef>FMC:State</idRef>
+			<idRef>SpecIF:Collection</idRef>
+			<idRef>SpecIF:ModelElement</idRef>
+			<idRef>o:RC-UmlPort</idRef>
+			<idRef>o:RC-UmlClass</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="SpecIF:contains" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">contains</dcterms:title>
+		<dcterms:title xml:lang="de">enthält</dcterms:title>
+		<dcterms:title xml:lang="fr">contient</dcterms:title>
+		<skos:definition xml:lang="en">General containment, such as:
+- Package-A *contains* Diagram-B
+- Collection-1 *contains* DataObject-1.1
+
+Not to confound with *[[dcterms:hasPart]]*.</skos:definition>
+		<cas:specializes>SpecIF:relates</cas:specializes>
+		<dcterms:modified>2024-06-18T12:22:11.959Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>SpecIF:contains-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>SpecIF:contains-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="SpecIF:contains-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>SpecIF:contains to source</dcterms:title>
+		<dcterms:description>Connects the source of SpecIF:contains</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>FMC:Actor</idRef>
+			<idRef>FMC:State</idRef>
+			<idRef>SpecIF:Collection</idRef>
+			<idRef>uml:Package</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="SpecIF:contains-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>SpecIF:contains to target</dcterms:title>
+		<dcterms:description>Connects the target of SpecIF:contains</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>FMC:Actor</idRef>
+			<idRef>FMC:State</idRef>
+			<idRef>FMC:Event</idRef>
+			<idRef>SpecIF:Collection</idRef>
+			<idRef>uml:Package</idRef>
+			<idRef>SpecIF:ModelElement</idRef>
+			<idRef>o:RC-SpecifView</idRef>
+			<idRef>o:RC-PigView</idRef>
+			<idRef>o:RC-UmlDiagram</idRef>
+			<idRef>IREB:Requirement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="oslc_rm:satisfies" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">satisfies</dcterms:title>
+		<dcterms:title xml:lang="de">erfüllt</dcterms:title>
+		<dcterms:title xml:lang="fr">satisfait</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;The object is satisfied by the subject. &lt;small&gt;(&lt;i&gt;source: &lt;a href="http://open-services.net/"&gt;OSLC&lt;/a&gt;&lt;/i&gt;)&lt;/small&gt;&lt;/p&gt;&lt;p&gt;SpecIF suggests that the subject is confined to a model element, e.g, a [[FMC:Actor]] or [[FMC:State]], and the object is confined to a [[IREB:Requirement]]. More concretely, an example for this type of statement is 'Component-X &lt;em&gt;satisfies&lt;/em&gt; 'Requirement-4711'.&lt;/p&gt;</skos:definition>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2024-06-14T06:49:03.417Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>oslc_rm:satisfies-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>oslc_rm:satisfies-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="oslc_rm:satisfies-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>oslc_rm:satisfies to source</dcterms:title>
+		<dcterms:description>Connects the source of oslc_rm:satisfies</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="oslc_rm:satisfies-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>oslc_rm:satisfies to target</dcterms:title>
+		<dcterms:description>Connects the target of oslc_rm:satisfies</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>IREB:Requirement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="IREB:refines" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">refines</dcterms:title>
+		<dcterms:title xml:lang="de">verfeinert</dcterms:title>
+		<dcterms:title xml:lang="fr">affine</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;A [[IREB:Requirement]] 'refines' another [[IREB:Requirement]].&lt;/p&gt;</skos:definition>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2024-06-14T06:40:52.155Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>IREB:refines-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>IREB:refines-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="IREB:refines-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>IREB:refines to source</dcterms:title>
+		<dcterms:description>Connects the source of IREB:refines</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>IREB:Requirement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="IREB:refines-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>IREB:refines to target</dcterms:title>
+		<dcterms:description>Connects the target of IREB:refines</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>IREB:Requirement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="sysml:Allocate" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">is allocated to</dcterms:title>
+		<dcterms:title xml:lang="de">zugeordnet zu</dcterms:title>
+		<dcterms:title xml:lang="fr">allouée à</dcterms:title>
+		<skos:definition xml:lang="en">&lt;p&gt;An [[FMC:Actor]] is allocated to another [[FMC:Actor]] (e.g. a logical function is allocated to a physical component.&lt;/p&gt;</skos:definition>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2025-09-06T14:59:03.739Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>sysml:Allocate-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>sysml:Allocate-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="sysml:Allocate-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>sysml:Allocate to source</dcterms:title>
+		<dcterms:description>Connects the source of sysml:Allocate</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>SpecIF:ModelElement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="sysml:Allocate-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>sysml:Allocate to target</dcterms:title>
+		<dcterms:description>Connects the target of sysml:Allocate</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>SpecIF:ModelElement</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="uml:ownedBehavior" rdf:type="owl:Class">
+		<dcterms:title xml:lang="en">behaves</dcterms:title>
+		<dcterms:title xml:lang="de">verhält sich nach</dcterms:title>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2025-04-21T17:40:00.590Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>uml:ownedBehavior-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>uml:ownedBehavior-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="uml:ownedBehavior-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>uml:ownedBehavior to source</dcterms:title>
+		<dcterms:description>Connects the source of uml:ownedBehavior</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="uml:ownedBehavior-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>uml:ownedBehavior to target</dcterms:title>
+		<dcterms:description>Connects the target of uml:ownedBehavior</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>o:RC-UmlStatemachine</idRef>
+			<idRef>o:RC-UmlActivity</idRef>
+			<idRef>FMC:Actor</idRef>
+			<idRef>o:RC-UmlUsecase</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="uml:Trigger" rdf:type="owl:Class">
+		<dcterms:title>triggers</dcterms:title>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2025-04-22T09:22:53.072Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>uml:Trigger-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>uml:Trigger-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="uml:Trigger-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>uml:Trigger to source</dcterms:title>
+		<dcterms:description>Connects the source of uml:Trigger</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="uml:Trigger-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>uml:Trigger to target</dcterms:title>
+		<dcterms:description>Connects the target of uml:Trigger</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>cas:Entity</idRef>
+			<idRef>cas:Relationship</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="uml:TransitionSource" rdf:type="owl:Class">
+		<dcterms:title>starts from</dcterms:title>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2025-04-22T13:49:51.249Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>uml:TransitionSource-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>uml:TransitionSource-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="uml:TransitionSource-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>uml:TransitionSource to source</dcterms:title>
+		<dcterms:description>Connects the source of uml:TransitionSource</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>o:RC-UmlTransition</idRef>
+			<idRef>FMC:Actor</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="uml:TransitionSource-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>uml:TransitionSource to target</dcterms:title>
+		<dcterms:description>Connects the target of uml:TransitionSource</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>o:RC-UmlState</idRef>
+			<idRef>FMC:State</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Relationship id="uml:TransitionTarget" rdf:type="owl:Class">
+		<dcterms:title>ends at</dcterms:title>
+		<cas:specializes>cas:Relationship</cas:specializes>
+		<dcterms:modified>2025-04-22T13:50:34.458Z</dcterms:modified>
+		<cas:enumeratedProperty>
+		</cas:enumeratedProperty>
+		<cas:enumeratedSourceLink>
+			<idRef>uml:TransitionTarget-toSource</idRef>
+		</cas:enumeratedSourceLink>
+		<cas:enumeratedTargetLink>
+			<idRef>uml:TransitionTarget-toTarget</idRef>
+		</cas:enumeratedTargetLink>
+	</cas:Relationship>
+	<cas:Link id="uml:TransitionTarget-toSource" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksSource</cas:specializes>
+		<dcterms:title>uml:TransitionTarget to source</dcterms:title>
+		<dcterms:description>Connects the source of uml:TransitionTarget</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>o:RC-UmlTransition</idRef>
+			<idRef>FMC:Actor</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:Link id="uml:TransitionTarget-toTarget" rdf:type="owl:ObjectProperty">
+		<cas:specializes>cas:linksTarget</cas:specializes>
+		<dcterms:title>uml:TransitionTarget to target</dcterms:title>
+		<dcterms:description>Connects the target of uml:TransitionTarget</dcterms:description>
+		<cas:enumeratedEndpoint>
+			<idRef>o:RC-UmlState</idRef>
+			<idRef>FMC:State</idRef>
+		</cas:enumeratedEndpoint>
+	</cas:Link>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746001337727_31616_14119" rdf:type="uml:Package">
+		<dcterms:title>1. Requirements</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Package</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552810549321_335902_14037" rdf:type="o:RC-UmlDiagram">
+		<dcterms:title>Original Requirement Specification</dcterms:title>
+		<dcterms:modified>2025-11-12T09:28:04.871Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Diagram">
+			<value><object data="files_and_images/Original Requirement Specification.png" type="image/png">files_and_images/Original Requirement Specification.png</object></value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Diagram</value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Notation">
+			<value>UML Requirement Diagram</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552810776263_894029_14121" rdf:type="IREB:Requirement">
+		<dcterms:title>Navigation</dcterms:title>
+		<dcterms:description>The Vehicle shall autonomously choose the best route from the current location C to the target location T by means of a road map and actual traffic conditions.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552810869277_586147_14175" rdf:type="IREB:Requirement">
+		<dcterms:title>Road Driving</dcterms:title>
+		<dcterms:description>The vehicle shall be able to follow a selected road.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552810644650_650036_14079" rdf:type="IREB:Requirement">
+		<dcterms:title>Transport to Target</dcterms:title>
+		<dcterms:description>As a customer I would like to get a parcel delivered from the current location C to a target location T. </dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552812370943_152244_14924" rdf:type="IREB:Requirement">
+		<dcterms:title>Location as Postal Address</dcterms:title>
+		<dcterms:description>A location may be specified as a postal address.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552813199775_830344_15281" rdf:type="IREB:Requirement">
+		<dcterms:title>Obstacle Avoidance</dcterms:title>
+		<dcterms:description>The vehicle shall not hit a person or an obstacle on the road.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552810948738_707540_14217" rdf:type="IREB:Requirement">
+		<dcterms:title>Safe Driving</dcterms:title>
+		<dcterms:description>The vehicle shall drive no faster than allowed or adequate for the actual road condition.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552812437056_257578_14975" rdf:type="IREB:Requirement">
+		<dcterms:title>Loacation as GPS Coordinate</dcterms:title>
+		<dcterms:description>A location may be specified as GPS Coordinate with Longitude and Latitude in Degrees.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Class</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746001480225_327746_14120" rdf:type="uml:Package">
+		<dcterms:title>2. Functional Layer</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Package</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811870216_105923_14824" rdf:type="o:RC-UmlDiagram">
+		<dcterms:title>Functional Decomposition</dcterms:title>
+		<dcterms:modified>2025-11-12T09:28:21.131Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Diagram">
+			<value><object data="files_and_images/Functional Decomposition.png" type="image/png">files_and_images/Functional Decomposition.png</object></value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Diagram</value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Notation">
+			<value>SysML Block Definition Diagram</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552813556602_820961_15353" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Brake in an Emergency</dcterms:title>
+		<dcterms:description>Take the vehicle to a full stop in the shortest time possible without loosing control over the trajectory.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814212889_663150_15729" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Set Speed</dcterms:title>
+		<dcterms:description>The (autonomous) driver's speed command (gas pedal position).</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1556615164506_303870_14975" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Turn Right</dcterms:title>
+		<dcterms:description>Take a right turn at a road intersection. Observe the traffic entering the same lane and avoid a collision, if another vehicle does not observe the priority rules.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814194319_862392_15683" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Set Radius</dcterms:title>
+		<dcterms:description>The (autonomous) driver's steering command (steering wheel position).</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552812663506_709974_15011" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Navigate</dcterms:title>
+		<dcterms:description>Select a path to get from the current position to the target.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814523707_628151_15988" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Calculate Accelerations</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1556615212765_548060_15021" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Turn Left</dcterms:title>
+		<dcterms:description>Take a left turn in a road intersection. Observe the priority rules and avoid traffic on the two lanes you are crossing.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811937697_690731_14862" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Drive to Target</dcterms:title>
+		<dcterms:description>Manoevre the vehicle from the current position to the selected target.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814246502_629251_15775" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Set Acceleration Left</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552813038602_222864_15129" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Select an adequate Speed</dcterms:title>
+		<dcterms:description>Taking into account road condition and weather, select a safe speed.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552815791106_548984_16360" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Set Acceleration Right</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552812805784_548404_15062" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Follow the Road</dcterms:title>
+		<dcterms:description>Keep the vehicle on the selected road.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814266523_206006_15821" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Apply Brake</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Function</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746001561119_779379_14121" rdf:type="uml:Package">
+		<dcterms:title>3. Logical Layer</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Package</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027287147_82140_14431" rdf:type="o:RC-UmlDiagram">
+		<dcterms:title>Logical Decomposition</dcterms:title>
+		<dcterms:modified>2025-11-12T09:28:38.225Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Diagram">
+			<value><object data="files_and_images/Logical Decomposition.png" type="image/png">files_and_images/Logical Decomposition.png</object></value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Diagram</value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Notation">
+			<value>SysML Block Definition Diagram</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_e40094_1718632293724_754873_14112" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Drive Right</dcterms:title>
+		<dcterms:description>The wheel with motor and brake on the right side. The motor can accelerate and decelerate. The motor controller is "4-quadrant" and can supply electrical current for recharging the batteries.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552827771600_60767_16481" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Track Sensor</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811469014_293642_14411" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Body</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811510062_903764_14503" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Drive Left</dcterms:title>
+		<dcterms:description>The wheel with motor and brake on the left side. The motor can accelerate and decelerate. The motor controller is "4-quadrant" and can supply electrical current for recharging the batteries.</dcterms:description>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811412605_640145_14319" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>LEGO Mindstorms Vehicle</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811538626_715866_14549" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Support Front</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552814104357_719492_15607" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Controller</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027630926_778269_14800" rdf:type="o:RC-UmlDiagram">
+		<dcterms:title>Controller State Machine</dcterms:title>
+		<dcterms:modified>2025-11-12T09:29:01.139Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Diagram">
+			<value><object data="files_and_images/Controller State Machine.png" type="image/png">files_and_images/Controller State Machine.png</object></value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Diagram</value>
+		</cas:aProperty>
+		<cas:aProperty rdf:type="cas:Notation">
+			<value>SysML State Machine Diagram</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027631039_116153_14834" rdf:type="FMC:State">
+		<dcterms:title>entry</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Pseudostate</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027631053_836894_14835" rdf:type="FMC:State">
+		<dcterms:title>Off</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027731735_863978_14871" rdf:type="FMC:State">
+		<dcterms:title>entry</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Pseudostate</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027747207_605800_14880" rdf:type="FMC:State">
+		<dcterms:title>Navigating</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027804266_719052_14896" rdf:type="FMC:State">
+		<dcterms:title>Defining Target</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027882482_912182_14918" rdf:type="FMC:State">
+		<dcterms:title>Following the Road</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027920180_215768_14934" rdf:type="FMC:State">
+		<dcterms:title>Turning Right</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027967661_707482_14950" rdf:type="FMC:State">
+		<dcterms:title>Turning Left</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028605370_466818_15028" rdf:type="FMC:State">
+		<dcterms:title>Standing</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027837044_867827_14913" rdf:type="FMC:Actor">
+		<dcterms:title>entry→Defining Target</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027847324_539644_14916" rdf:type="FMC:Actor">
+		<dcterms:title>Defining Target→Navigating</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028061993_960870_14971" rdf:type="FMC:Actor">
+		<dcterms:title>Navigating→Following the Road</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028073773_979720_14974" rdf:type="FMC:Actor">
+		<dcterms:title>Following the Road→Navigating</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028149871_266697_14985" rdf:type="FMC:Actor">
+		<dcterms:title>Following the Road→Turning Right</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028183413_413266_14988" rdf:type="FMC:Actor">
+		<dcterms:title>Turning Right→Following the Road</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028275862_880382_14999" rdf:type="FMC:Actor">
+		<dcterms:title>Following the Road→Turning Left</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028306923_558192_15006" rdf:type="FMC:Actor">
+		<dcterms:title>Turning Left→Following the Road</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028822501_191804_15047" rdf:type="FMC:Actor">
+		<dcterms:title>Following the Road→Standing</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028827712_739888_15050" rdf:type="FMC:Actor">
+		<dcterms:title>Following the Road→Standing</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028839192_503107_15053" rdf:type="FMC:Actor">
+		<dcterms:title>Standing→Following the Road</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746029049431_401220_15072" rdf:type="FMC:Actor">
+		<dcterms:title>Standing→Defining Target</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028508430_363448_15020" rdf:type="FMC:Actor">
+		<dcterms:title>Standing→Off</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027704287_746273_14855" rdf:type="FMC:State">
+		<dcterms:title>On</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:State</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027631056_691503_14836" rdf:type="FMC:Actor">
+		<dcterms:title>entry→Off</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028442990_717820_15013" rdf:type="FMC:Actor">
+		<dcterms:title>Off→On</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Transition</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811554859_819240_14595" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Support Rear</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_18_5_3_bc402f4_1552811454014_108965_14365" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Chassis</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_bc402f4_1604360793737_196507_13523" rdf:type="SpecIF:ModelElement">
+		<dcterms:title>Collision Alarm 
+Sensor</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>RFLP:Logical_System</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028118776_36360_14979" rdf:type="FMC:Event">
+		<dcterms:title>start_driving!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028195311_519257_14989" rdf:type="FMC:Event">
+		<dcterms:title>turn_right!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028216231_986687_14993" rdf:type="FMC:Event">
+		<dcterms:title>turned_right!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028282302_943711_15000" rdf:type="FMC:Event">
+		<dcterms:title>turn_left!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028313498_548385_15007" rdf:type="FMC:Event">
+		<dcterms:title>turned_left!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028483612_410592_15014" rdf:type="FMC:Event">
+		<dcterms:title>switch_on!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028540160_854095_15021" rdf:type="FMC:Event">
+		<dcterms:title>switch_off!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028884803_562591_15054" rdf:type="FMC:Event">
+		<dcterms:title>continue_driving!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028899054_101006_15058" rdf:type="FMC:Event">
+		<dcterms:title>halt!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746028954791_356054_15062" rdf:type="FMC:Event">
+		<dcterms:title>emergency_brake!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746029024681_691401_15066" rdf:type="FMC:Event">
+		<dcterms:title>navigate!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746029056197_950529_15073" rdf:type="FMC:Event">
+		<dcterms:title>new_target!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:SignalEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746029726958_589946_15078" rdf:type="FMC:Event">
+		<dcterms:title>re-navigate!</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:CallEvent</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027630942_863638_14801" rdf:type="FMC:Actor">
+		<dcterms:title>Controller State Machine</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:StateMachine</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027630942_464786_14802" rdf:type="FMC:Actor">
+		<dcterms:title>unnamed uml:Region</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Region</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:anEntity id="d:_19_0_3_71e0233_1746027731735_371186_14872" rdf:type="FMC:Actor">
+		<dcterms:title>unnamed uml:Region</dcterms:title>
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Region</value>
+		</cas:aProperty>
+	</cas:anEntity>
+	<cas:aRelationship id="d:S-contains-10399921810" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746001337727_31616_14119</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810549321_335902_14037</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810776263_894029_14121</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810869277_586147_14175</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812370943_152244_14924</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813199775_830344_15281</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810948738_707540_14217</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812437056_257578_14975</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-9116397029" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746001480225_327746_14120</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552811870216_105923_14824</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813556602_820961_15353</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814212889_663150_15729</idRef>
+			<idRef>d:_18_5_3_bc402f4_1556615164506_303870_14975</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812663506_709974_15011</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+			<idRef>d:_18_5_3_bc402f4_1556615212765_548060_15021</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811937697_690731_14862</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814246502_629251_15775</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552815791106_548984_16360</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812805784_548404_15062</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814266523_206006_15821</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604324487193_60359_13731" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552812805784_548404_15062</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604323888993_530325_13468" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552813556602_820961_15353</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604324214402_6480_13631" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552815791106_548984_16360</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814266523_206006_15821</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814246502_629251_15775</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604324447693_373448_13698" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1556615212765_548060_15021</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1556615721418_831605_15106" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552811937697_690731_14862</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1556615212765_548060_15021</idRef>
+			<idRef>d:_18_5_3_bc402f4_1556615164506_303870_14975</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813556602_820961_15353</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812663506_709974_15011</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812805784_548404_15062</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604324465452_775050_13715" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1556615164506_303870_14975</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604323867629_562362_13452" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814212889_663150_15729</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604324764626_856811_13779" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814212889_663150_15729</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_bc402f4_1604323821792_371188_13426" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-10564266575" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746001561119_779379_14121</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027287147_82140_14431</idRef>
+			<idRef>d:_19_0_3_e40094_1718632293724_754873_14112</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552827771600_60767_16481</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811469014_293642_14411</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811510062_903764_14503</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811412605_640145_14319</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811538626_715866_14549</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814104357_719492_15607</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027630942_863638_14801</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027630926_778269_14800</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811554859_819240_14595</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811454014_108965_14365</idRef>
+			<idRef>d:_19_0_3_bc402f4_1604360793737_196507_13523</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028118776_36360_14979</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028195311_519257_14989</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028216231_986687_14993</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028282302_943711_15000</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028313498_548385_15007</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028483612_410592_15014</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028540160_854095_15021</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028884803_562591_15054</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028899054_101006_15058</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028954791_356054_15062</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029024681_691401_15066</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029056197_950529_15073</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029726958_589946_15078</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-ownedBehavior-10906203416" rdf:type="uml:ownedBehavior">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:ownedBehavior-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814104357_719492_15607</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:ownedBehavior-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027630942_863638_14801</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-11028317306" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027630942_863638_14801</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027630942_464786_14802</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-10256822099" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027630942_464786_14802</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027631039_116153_14834</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027631053_836894_14835</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027704287_746273_14855</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-11015906742" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027704287_746273_14855</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027731735_371186_14872</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-contains-10159638974" rdf:type="SpecIF:contains">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="SpecIF:contains-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027731735_371186_14872</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="SpecIF:contains-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027731735_863978_14871</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027747207_605800_14880</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027804266_719052_14896</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027920180_215768_14934</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027967661_707482_14950</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10764992335" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027837044_867827_14913</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027731735_863978_14871</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10266389823" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027837044_867827_14913</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027804266_719052_14896</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-9736561245" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027847324_539644_14916</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027804266_719052_14896</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-11306959252" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027847324_539644_14916</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027747207_605800_14880</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-11057421225" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746029024681_691401_15066</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027847324_539644_14916</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10753048967" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028061993_960870_14971</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027747207_605800_14880</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10164860996" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028061993_960870_14971</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-9989729747" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028118776_36360_14979</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028061993_960870_14971</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-8258457006" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028073773_979720_14974</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-8326005469" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028073773_979720_14974</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027747207_605800_14880</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-11586041943" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746029726958_589946_15078</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028073773_979720_14974</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10663437825" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028149871_266697_14985</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10827655661" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028149871_266697_14985</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027920180_215768_14934</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-11897440242" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028195311_519257_14989</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028149871_266697_14985</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10501816934" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028183413_413266_14988</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027920180_215768_14934</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-9816959590" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028183413_413266_14988</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-8400858676" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028216231_986687_14993</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028183413_413266_14988</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-9888010871" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028275862_880382_14999</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-7971585829" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028275862_880382_14999</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027967661_707482_14950</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-8791358862" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028282302_943711_15000</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028275862_880382_14999</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-8873253251" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028306923_558192_15006</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027967661_707482_14950</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10269038785" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028306923_558192_15006</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-8710683288" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028313498_548385_15007</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028306923_558192_15006</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-8996430444" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028822501_191804_15047</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-11699322235" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028822501_191804_15047</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-9704245737" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028899054_101006_15058</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028822501_191804_15047</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-8860759247" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028827712_739888_15050</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-11563651038" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028827712_739888_15050</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-8483779004" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028954791_356054_15062</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028827712_739888_15050</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-11316265439" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028839192_503107_15053</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-8092734140" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028839192_503107_15053</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-9344676895" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028884803_562591_15054</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028839192_503107_15053</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10914308453" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746029049431_401220_15072</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10482894906" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746029049431_401220_15072</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027804266_719052_14896</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-10198907956" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746029056197_950529_15073</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746029049431_401220_15072</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10203202111" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028508430_363448_15020</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10388500447" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028508430_363448_15020</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027631053_836894_14835</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-8226880185" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028540160_854095_15021</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028508430_363448_15020</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-10505811433" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027631056_691503_14836</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027631039_116153_14834</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-11750312327" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746027631056_691503_14836</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027631053_836894_14835</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-startsFrom-9662251988" rdf:type="uml:TransitionSource">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionSource-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028442990_717820_15013</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionSource-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027631053_836894_14835</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-endsAt-10042078921" rdf:type="uml:TransitionTarget">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:TransitionTarget-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028442990_717820_15013</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:TransitionTarget-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746027704287_746273_14855</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:S-triggers-11689502440" rdf:type="uml:Trigger">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="uml:Trigger-toSource">
+			<idRef>d:_19_0_3_71e0233_1746028483612_410592_15014</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="uml:Trigger-toTarget">
+			<idRef>d:_19_0_3_71e0233_1746028442990_717820_15013</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552814131280_1190_15654" rdf:type="dcterms:hasPart">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="dcterms:hasPart-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552811412605_640145_14319</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="dcterms:hasPart-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814104357_719492_15607</idRef>
+			<idRef>d:_19_0_3_bc402f4_1604360793737_196507_13523</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811454014_108965_14365</idRef>
+			<idRef>d:_19_0_3_e40094_1718632293724_754873_14112</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811469014_293642_14411</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552827771600_60767_16481</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811538626_715866_14549</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811554859_819240_14595</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811510062_903764_14503</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552810808641_447672_14157" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552810776263_894029_14121</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552811141795_384989_14263" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552810948738_707540_14217</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813438857_436917_15337" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552812370943_152244_14924</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813334959_22842_15317" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552813199775_830344_15281</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813433937_279860_15327" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552812437056_257578_14975</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552811136575_459751_14253" rdf:type="IREB:refines">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="IREB:refines-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552810869277_586147_14175</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="IREB:refines-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813795106_879353_15508" rdf:type="oslc_rm:satisfies">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="oslc_rm:satisfies-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552812805784_548404_15062</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="oslc_rm:satisfies-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810869277_586147_14175</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813870706_981259_15588" rdf:type="oslc_rm:satisfies">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="oslc_rm:satisfies-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552812663506_709974_15011</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="oslc_rm:satisfies-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810776263_894029_14121</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552815653359_771130_16352" rdf:type="sysml:Allocate">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="sysml:Allocate-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="sysml:Allocate-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552814104357_719492_15607</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552815590348_672436_16293" rdf:type="sysml:Allocate">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="sysml:Allocate-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814266523_206006_15821</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="sysml:Allocate-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552811510062_903764_14503</idRef>
+			<idRef>d:_19_0_3_e40094_1718632293724_754873_14112</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_19_0_3_e40094_1718632549973_831908_14172" rdf:type="sysml:Allocate">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="sysml:Allocate-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552815791106_548984_16360</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="sysml:Allocate-toTarget">
+			<idRef>d:_19_0_3_e40094_1718632293724_754873_14112</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552815541056_996851_16231" rdf:type="sysml:Allocate">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="sysml:Allocate-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552814246502_629251_15775</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="sysml:Allocate-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552811510062_903764_14503</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:aRelationship id="d:_18_5_3_bc402f4_1552813818846_218375_15548" rdf:type="oslc_rm:satisfies">
+		<dcterms:modified>2025-09-24T08:28:08.223Z</dcterms:modified>
+		<cas:aSourceLink rdf:type="oslc_rm:satisfies-toSource">
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+		</cas:aSourceLink>
+		<cas:aTargetLink rdf:type="oslc_rm:satisfies-toTarget">
+			<idRef>d:_18_5_3_bc402f4_1552810948738_707540_14217</idRef>
+		</cas:aTargetLink>
+	</cas:aRelationship>
+	<cas:anEntity id="d:HierarchyRoot-P-eee_1045467100313_135436_1" rdf:type="cas:Root">
+		<dcterms:title>Hierarchy Root</dcterms:title>
+		<dcterms:description>... anchoring all hierarchies of this graph (package)</dcterms:description>
+		<dcterms:modified>2026-05-14T08:04:08.233Z</dcterms:modified>
+		<cas:aTargetLink rdf:type="cas:lists">
+			<idRef>d:HR-9052885961</idRef>
+			<idRef>d:HR-FolderGlossary-10391243923</idRef>
+		</cas:aTargetLink>
+	</cas:anEntity>
+	<cas:anEntity id="d:eee_1045467100313_135436_1" rdf:type="cas:Outline">
+		<dcterms:title>Small Autonomous Vehicle</dcterms:title>
+		<dcterms:modified>2025-11-12T09:27:42.126Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>uml:Model</value>
+		</cas:aProperty>
+		<cas:aTargetLink rdf:type="cas:lists">
+			<idRef>d:_19_0_3_71e0233_1746001337727_31616_14119</idRef>
+			<idRef>d:_19_0_3_71e0233_1746001480225_327746_14120</idRef>
+			<idRef>d:_19_0_3_71e0233_1746001561119_779379_14121</idRef>
+		</cas:aTargetLink>
+	</cas:anEntity>
+	<cas:anEntity id="d:HR-9052885961" rdf:type="cas:Outline">
+		<dcterms:title>Small Autonomous Vehicle</dcterms:title>
+		<dcterms:description xml:lang="en">A set of SpecIF Classes derived from a SpecIF Ontology for the domains SpecIF:DomainBase, SpecIF:DomainSystemsEngineering, SpecIF:DomainSystemModelIntegration.</dcterms:description>
+		<dcterms:modified>2026-05-14T08:04:08.119Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>ReqIF:HierarchyRoot</value>
+		</cas:aProperty>
+		<cas:aTargetLink rdf:type="cas:lists">
+			<idRef>d:eee_1045467100313_135436_1</idRef>
+		</cas:aTargetLink>
+	</cas:anEntity>
+	<cas:anEntity id="d:FolderGlossary-10391243923" rdf:type="cas:Outline">
+		<dcterms:title>Model Elements (Glossary)</dcterms:title>
+		<dcterms:modified>2026-05-14T08:04:02.752Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>SpecIF:Glossary</value>
+		</cas:aProperty>
+		<cas:aTargetLink rdf:type="cas:lists">
+			<idRef>d:_18_5_3_bc402f4_1552814266523_206006_15821</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811469014_293642_14411</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813556602_820961_15353</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814523707_628151_15988</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811454014_108965_14365</idRef>
+			<idRef>d:_19_0_3_bc402f4_1604360793737_196507_13523</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028884803_562591_15054</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814104357_719492_15607</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027630942_863638_14801</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027804266_719052_14896</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027847324_539644_14916</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811510062_903764_14503</idRef>
+			<idRef>d:_19_0_3_e40094_1718632293724_754873_14112</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811937697_690731_14862</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028954791_356054_15062</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027631039_116153_14834</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027731735_863978_14871</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027837044_867827_14913</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027631056_691503_14836</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812805784_548404_15062</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027882482_912182_14918</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028073773_979720_14974</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028822501_191804_15047</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028827712_739888_15050</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028275862_880382_14999</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028149871_266697_14985</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028899054_101006_15058</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811412605_640145_14319</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812437056_257578_14975</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812370943_152244_14924</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552812663506_709974_15011</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029024681_691401_15066</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027747207_605800_14880</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028061993_960870_14971</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810776263_894029_14121</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029056197_950529_15073</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813199775_830344_15281</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027631053_836894_14835</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028442990_717820_15013</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027704287_746273_14855</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029726958_589946_15078</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810869277_586147_14175</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810948738_707540_14217</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552813038602_222864_15129</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814246502_629251_15775</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552815791106_548984_16360</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814194319_862392_15683</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552814212889_663150_15729</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028605370_466818_15028</idRef>
+			<idRef>d:_19_0_3_71e0233_1746029049431_401220_15072</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028839192_503107_15053</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028508430_363448_15020</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028118776_36360_14979</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811538626_715866_14549</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552811554859_819240_14595</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028540160_854095_15021</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028483612_410592_15014</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552827771600_60767_16481</idRef>
+			<idRef>d:_18_5_3_bc402f4_1552810644650_650036_14079</idRef>
+			<idRef>d:_18_5_3_bc402f4_1556615212765_548060_15021</idRef>
+			<idRef>d:_18_5_3_bc402f4_1556615164506_303870_14975</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028282302_943711_15000</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028195311_519257_14989</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028313498_548385_15007</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028216231_986687_14993</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027967661_707482_14950</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028306923_558192_15006</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027920180_215768_14934</idRef>
+			<idRef>d:_19_0_3_71e0233_1746028183413_413266_14988</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027630942_464786_14802</idRef>
+			<idRef>d:_19_0_3_71e0233_1746027731735_371186_14872</idRef>
+		</cas:aTargetLink>
+	</cas:anEntity>
+	<cas:anEntity id="d:HR-FolderGlossary-10391243923" rdf:type="cas:Outline">
+		<dcterms:title>Small Autonomous Vehicle</dcterms:title>
+		<dcterms:description xml:lang="en">A set of SpecIF Classes derived from a SpecIF Ontology for the domains SpecIF:DomainBase, SpecIF:DomainSystemsEngineering, SpecIF:DomainSystemModelIntegration.</dcterms:description>
+		<dcterms:modified>2026-05-14T08:04:08.119Z</dcterms:modified>
+		<cas:aProperty rdf:type="cas:Category">
+			<value>ReqIF:HierarchyRoot</value>
+		</cas:aProperty>
+		<cas:aTargetLink rdf:type="cas:lists">
+			<idRef>d:FolderGlossary-10391243923</idRef>
+		</cas:aTargetLink>
+	</cas:anEntity>
+	</graph>
+</cas:aPackage>

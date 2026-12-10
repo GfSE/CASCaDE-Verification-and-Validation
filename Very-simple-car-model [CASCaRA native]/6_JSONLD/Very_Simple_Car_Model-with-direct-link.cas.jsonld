@@ -159,14 +159,14 @@
           "@language": "fr"
         }
       ],
+      "cas:icon": {
+        "@value": "□"
+      },
       "cas:enumeratedProperty": [
         {
           "@id": "cas:Category"
         }
-      ],
-      "cas:icon": {
-        "@value": "□"
-      }
+      ]
     },
     {
       "@id": "cas:hasPart",
@@ -595,10 +595,7 @@
       "dcterms:modified": "2020-10-17T10:00:00+01:00",
       "o:TireDimension": [
         {
-          "@value": "215/65R18",
-          "cas:itemType": {
-            "@id": "cas:aProperty"
-          }
+          "@value": "215/65R18"
         }
       ]
     },
@@ -681,24 +678,15 @@
   "dcterms:modified": "2026-01-17T22:38:19.595Z",
   "dcterms:contributor": [
     {
-      "@value": "cecilia.tonelli@collins.com",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "cecilia.tonelli@collins.com"
     },
     {
-      "@value": "oskar.dungern@gfse.org",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "oskar.dungern@gfse.org"
     }
   ],
   "dcterms:license": [
     {
-      "@value": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "cas:itemType": {
-        "@id": "cas:aProperty"
-      }
+      "@value": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ]
 }
